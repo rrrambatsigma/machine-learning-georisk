@@ -46,7 +46,7 @@ Container `bronze`/`silver`/`gold` utama dan Synapse milik pemilik akun tidak di
 
 ```
 configs/            base.yaml, backfill.yaml
-data/               raw/interim (gitignored), backfill & processed (tracked)
+data/               raw/interim/backfill/processed (gitignored)
 src/
   shared/           config.py, configs.py, logging.py, io.py
   data/             download & backfill
@@ -57,28 +57,19 @@ azure/              pipelines, functions, deployment (Fase 7-8)
 scripts/            utilitas CLI
 tests/              pytest
 docs/               audit & dokumentasi
-models/             artefak model (tracked)
-artifacts/          metrik & metadata eksperimen (tracked)
-logs/               log eksperimen (tracked)
-mlruns/             metadata MLflow (tracked)
-build/              hasil build Function App (tracked)
+models/             artefak model (gitignored)
+artifacts/          metrik & metadata eksperimen (gitignored)
+logs/               log eksperimen (gitignored)
+mlruns/             metadata MLflow (gitignored)
+build/              hasil build Function App (gitignored)
 ```
 
-## Data & artefak di repo
+## Data & artefak
 
-Dataset, model, dan artefak eksperimen ikut di-commit agar repo bisa
-direproduksi. Dua file gabungan yang lebih besar dari 100 MB disimpan dengan
-**Git LFS**:
-
-- `data/backfill/_merged/2023/01/01/0000/air_quality/latest_air_quality.csv`
-- `data/backfill/_merged/2023/01/01/0000/weather/latest_weather.csv`
-
-Clone repo dengan Git LFS terpasang:
-
-```powershell
-git lfs install
-git clone https://github.com/rrrambatsigma/machine-learning-georisk.git
-```
+Dataset, model, dan artefak eksperimen **tidak di-commit** ke repo. Semua
+path di bawah `data/`, `models/`, `artifacts/`, `logs/`, `mlruns/`, dan
+`build/` diabaikan oleh Git; data historis juga sudah dibersihkan dari
+riwayat repo. Unduh/backfill dataset dan latih ulang model secara lokal.
 
 Kalau folder `_merged` perlu dibuat ulang dari data per tahun:
 

@@ -16,16 +16,25 @@ __pycache__/
 .ipynb_checkpoints/
 
 # ===== Data =====
-# Dataset utama di-commit agar repo bisa direproduksi.
-# Hanya area unduhan mentah dan interim yang tetap diabaikan.
+# Dataset tidak di-commit; unduh/backfill ulang lewat script.
+data/*
+!data/raw/
+!data/interim/
 data/raw/*
 data/interim/*
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 
 # ===== Model & experiment artifacts =====
-# models/, artifacts/, logs/, mlruns/, dan build/ ikut di-commit.
-# File besar dideklarasikan di .gitattributes (Git LFS).
+# Artefak hasil generate tidak di-commit.
+models/*
+!models/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+logs/*
+!logs/.gitkeep
+mlruns/
+build/
 mlflow.db
 
 # ===== Azure local state =====
